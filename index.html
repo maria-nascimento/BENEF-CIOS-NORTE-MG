@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benefícios Norte MG</title>
+<meta name="claude:search" content="Guia interativo dos benefícios dos colaboradores de uma distribuidora de bebidas: plano odontológico, plano de saúde, academia, futebol, psicóloga, nutricionista, ginástica laboral, cursos, folga no aniversário e cartão alimentação. O colaborador vê numa linha do tempo quando cada benefício vale, lê o passo a passo de cada um e calcula as mensalidades dos planos. Visual de estádio à noite em azul-marinho e amarelo, com cartões coloridos e um mascote leão.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1a52">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE corporativo com clima de jogo: cartões coloridos e linha do tempo, sem perder a clareza de um comunicado do RH
+   IDEA o mural de um time de futebol: cada benefício é um cartão na cor do parceiro
+   PICTURE placar com linha do tempo (dia 1, 90 dias, 120 dias) e o token do jogador que anda com o slider, ao lado do leão mascote
+   COLOUR marinho de estádio #0d1a52 dominante, azul royal #1e56d9 de apoio, amarelo #ffcc1f de destaque; cada carta leva a cor do parceiro
+   TYPE Barlow Semi Condensed 800/900 itálico (eco do logotipo Norte MG) + Inter
+   LAYOUT laptop: placar à esquerda, leão à direita; cartas 5×2; regras em 3 blocos; uma seção por benefício com explicação à esquerda e passo a passo à direita. Celular: tudo em uma coluna, leão menor acima do placar */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fd,#070d2b);--card:light-dark(#ffffff,#101a47);--ink:light-dark(#10183d,#eef1ff);--soft:light-dark(#4f5881,#aab3d9);--line:light-dark(#dbe1f3,#24306a);--navy:#0d1a52;--royal:#1e56d9;--sun:#ffcc1f;--ok:#14a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3,.disp{font-family:"Barlow Semi Condensed",Inter,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:var(--royal)}
+:root[data-theme=dark] a{color:#8fb0ff}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{position:relative;color:#fff;background:radial-gradient(60% 70% at 85% 10%,rgba(255,204,31,.28),transparent 60%),radial-gradient(50% 60% at 10% 0%,rgba(30,86,217,.55),transparent 70%),linear-gradient(180deg,#0d1a52 0%,#0a143f 70%,#0b2a6e 100%);overflow:hidden}
+.hero::after{z-index:2;content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:repeating-linear-gradient(90deg,#1a8a43 0 60px,#1f9a4c 60px 120px);opacity:.9}
+.hero .wrap{position:relative;z-index:1}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.plate{background:#fff;border-radius:14px;padding:8px 14px;display:flex;align-items:center;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.plate img{height:38px;width:auto}
+.top .gg{height:62px;padding:4px 8px}.top .gg img{height:54px}
+.top small{color:#c8d3ff;font-weight:600}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:end;padding-bottom:40px}
+.hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:900;font-style:italic;text-transform:none}
+.hero h1 span{color:var(--sun)}
+.lead{font-size:18px;color:#dbe3ff;max-width:56ch;margin:14px 0 22px}
+.board{background:rgba(5,12,45,.72);border:2px solid rgba(255,255,255,.14);border-radius:22px;padding:20px;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+.boardTop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.score{font-family:"Barlow Semi Condensed",sans-serif;font-weight:900;font-style:italic;font-size:clamp(64px,8vw,92px);line-height:.9;color:var(--sun);white-space:nowrap}
+.score small{font-size:.42em;color:#fff}
+.boardTop b{display:block;font-size:18px}
+.boardTop p{margin:4px 0 0;color:#cfd8ff;font-size:15.5px}
+.dias{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.dias label{font-weight:700}
+.dias output{font-family:"Barlow Semi Condensed",sans-serif;font-weight:800;font-size:28px;color:#fff;min-width:4.5ch;white-space:nowrap}
+input[type=range]{flex:1 1 220px;-webkit-appearance:none;appearance:none;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--sun) var(--p,20%),rgba(255,255,255,.2) var(--p,20%))}
+input[type=range]::-moz-range-track{height:10px;border-radius:10px;background:rgba(255,255,255,.2)}
+input[type=range]::-moz-range-progress{height:10px;border-radius:10px;background:var(--sun)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:#fff;border:5px solid var(--royal)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--royal)}
+.track{position:relative;height:150px;margin:10px 6px 0}
+.track .line{position:absolute;left:0;right:0;top:76px;height:8px;border-radius:8px;background:rgba(255,255,255,.18)}
+.track .fill{position:absolute;left:0;top:76px;height:8px;border-radius:8px;background:var(--sun);transition:width .35s}
+.ms{position:absolute;top:68px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#0a143f;border:4px solid rgba(255,255,255,.5)}
+.ms.on{border-color:var(--sun);background:var(--sun)}
+.ml{position:absolute;font-size:13.5px;line-height:1.25;color:#dbe3ff;width:max-content;max-width:150px}
+.ml b{display:block;color:#fff;font-size:14.5px}
+.ml.up{bottom:98px}.ml.dn{top:106px}
+.ml.l{transform:none}.ml.c{transform:translateX(-50%);text-align:center}.ml.r{transform:translateX(-100%);text-align:right}
+.tok{position:absolute;top:60px;z-index:1;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--royal);border:3px solid #fff;display:grid;place-items:center;transition:left .35s;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.tok svg{width:22px;height:22px}
+.lionBox{position:relative;align-self:end;display:flex;flex-direction:column;align-items:flex-end;margin-bottom:calc(-40px - clamp(32px,4.5vw,64px))}
+.lionBox img{width:min(100%,400px);-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.bubble{position:relative;align-self:flex-start;margin-bottom:-10px;z-index:1;max-width:270px;background:#fff;color:#10183d;border-radius:18px;padding:12px 14px;font-weight:600;font-size:15px;line-height:1.35;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.bubble::after{content:"";position:absolute;right:40px;bottom:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0}
+.hud{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(8px);color:#fff;border-bottom:3px solid var(--sun)}
+.hud .wrap{display:flex;gap:14px;align-items:center;padding:8px max(5vw,16px);max-width:none}
+.hud nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+.hud nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);min-height:40px;display:flex;align-items:center;gap:6px}
+.hud nav a.done{background:var(--ok)}
+.trophy{flex:none;display:flex;align-items:center;gap:8px;font-weight:800;white-space:nowrap}
+.trophy svg{width:26px;height:26px}
+.sec h2{font-size:clamp(32px,4vw,48px);font-weight:900;font-style:italic;color:var(--ink)}
+.sec .sub{color:var(--soft);margin:8px 0 22px;max-width:70ch;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.cc{position:relative;display:flex;flex-direction:column;border-radius:20px;background:var(--c);color:#fff;text-decoration:none;padding:10px;min-height:270px;box-shadow:0 7px 0 color-mix(in srgb,var(--c) 55%,#000);transition:transform .25s,filter .25s,opacity .25s}
+.cc:hover{transform:translateY(-4px) rotate(-.6deg)}
+.cc .lp{background:var(--pl,#fff);border-radius:14px;height:86px;display:grid;place-items:center;padding:10px}
+.cc .lp img{max-height:62px;width:auto;max-width:100%}
+.cc .lp .ico{width:54px;height:54px}
+.cc h3{font-size:25px;font-weight:800;font-style:italic;margin:12px 4px 4px}
+.cc p{margin:0 4px;font-size:14px;line-height:1.4;color:rgba(255,255,255,.92)}
+.cc .st{margin:auto 4px 4px;padding-top:12px;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700}
+.cc .st i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--c);font-style:normal}
+.cc.lock{filter:grayscale(.95) brightness(.85);opacity:.7}
+.cc.lock .st i{background:#000;color:#fff}
+.cc.ok::after{content:"";position:absolute;right:-8px;top:-8px;width:34px;height:34px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat;border:3px solid var(--bg)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rule{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}
+.rule .n{font-family:"Barlow Semi Condensed",sans-serif;font-weight:900;font-style:italic;font-size:44px;line-height:1;color:var(--royal)}
+:root[data-theme=dark] .rule .n{color:var(--sun)}
+.rule h3{font-size:24px;margin:6px 0 8px}
+.rule p{margin:0;color:var(--soft)}
+.rule ul{margin:8px 0 0;padding-left:20px}
+.ms-sec{border-top:2px solid var(--line)}
+.ms-sec:nth-of-type(odd){background:var(--card)}
+.mh{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.mh .lp{background:var(--pl,#fff);border:2px solid var(--line);border-radius:16px;height:76px;min-width:120px;padding:10px 16px;display:grid;place-items:center}
+.mh .lp img{max-height:52px;width:auto}
+.mh .lp .ico{width:46px;height:46px}
+.mh h2{color:var(--c) !important}
+:root[data-theme=dark] .mh h2{color:#fff !important}
+.mh .tag{display:inline-block;margin-top:6px;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;background:var(--c);color:#fff}
+.mg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.mg h3{font-size:24px;font-weight:800;margin:0 0 8px}
+.mg p{margin:0 0 12px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.fact{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.ms-sec:nth-of-type(even) .fact{background:var(--card)}
+.fact b{display:block;font-size:13px;text-transform:none;color:var(--soft);font-weight:700}
+.fact span{font-weight:600}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.ms-sec:nth-of-type(even) .steps li{background:var(--card)}
+.steps li::before{content:counter(s);font-family:"Barlow Semi Condensed",sans-serif;font-weight:900;font-style:italic;font-size:26px;line-height:1;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff}
+.steps li.chk{border-color:var(--ok)}
+.steps li.chk::before{content:"✓";background:var(--ok)}
+.steps b{display:block}
+.steps small{display:block;color:var(--soft);font-size:14.5px;line-height:1.45;margin-top:2px}
+.steps label{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--soft);cursor:pointer;min-height:40px;white-space:nowrap}
+.steps input{width:22px;height:22px;accent-color:var(--ok)}
+.warn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:color-mix(in srgb,var(--sun) 22%,var(--card));border:2px solid var(--sun);border-radius:16px;padding:14px;margin:14px 0}
+.warn svg{width:28px;height:28px}
+.warn p{margin:0}
+.done-btn{margin-top:16px;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:14px;border:0;background:var(--navy);color:#fff;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 5px 0 #000}
+:root[data-theme=dark] .done-btn{background:var(--royal)}
+.done-btn[aria-pressed=true]{background:var(--ok)}
+.done-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #000}
+.tw{overflow-x:auto;margin:10px 0;border:2px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:13.5px;color:var(--soft);font-weight:700;background:var(--bg)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.y{color:var(--ok);font-weight:800}.x{color:#c62f4a;font-weight:800}
+.calc{background:var(--navy);color:#fff;border-radius:18px;padding:16px;margin:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.calc label{display:block;font-size:13.5px;font-weight:700;color:#c8d3ff;margin-bottom:4px}
+.calc select{font:600 16px Inter,sans-serif;min-height:44px;width:100%;border-radius:10px;border:0;padding:0 10px;background:#fff;color:#10183d}
+.calc .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.stp{display:flex;align-items:center;gap:4px}
+.stp button{width:44px;height:44px;border-radius:10px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;font-weight:800;cursor:pointer}
+.stp output{min-width:2ch;text-align:center;font-weight:800;font-size:20px}
+.res{text-align:right}
+.res b{display:block;font-family:"Barlow Semi Condensed",sans-serif;font-weight:900;font-style:italic;font-size:clamp(34px,4vw,46px);color:var(--sun);white-space:nowrap;line-height:1}
+.res small{color:#c8d3ff;font-size:13.5px}
+.links{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:8px 14px;border-radius:14px;background:var(--c);color:#fff;text-decoration:none;font-weight:700}
+.links a::after{content:"→";font-size:20px}
+.rh{background:linear-gradient(180deg,#0d1a52,#0a143f);color:#fff}
+.rh .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.rh img{width:200px}
+.rh h2{font-size:clamp(34px,4.4vw,54px);font-weight:900;font-style:italic}
+.rh p{color:#dbe3ff;margin:8px 0 14px;max-width:60ch}
+.tel{display:inline-block;font-family:"Barlow Semi Condensed",sans-serif;font-weight:900;font-style:italic;font-size:clamp(40px,6vw,64px);color:var(--sun);text-decoration:none;white-space:nowrap;line-height:1}
+.rhb{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rhb a,.rhb button{min-height:48px;padding:0 20px;border-radius:14px;font-weight:800;font-size:16px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;border:2px solid #fff}
+.rhb a{background:var(--sun);border-color:var(--sun);color:#10183d}
+.rhb button{background:transparent;color:#fff}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.heroGrid,.mg{grid-template-columns:minmax(0,1fr)}.lionBox{order:-1;flex-direction:row;align-items:end;gap:10px;margin-bottom:0}.lionBox img{width:150px;margin:0}.bubble{position:static;order:2}.bubble::after{display:none}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.rules{grid-template-columns:minmax(0,1fr)}.hud{position:static}}
+@media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cc{min-height:230px}.cc h3{font-size:21px}.cc p{font-size:13.5px}.cc .lp{height:70px}.facts{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:minmax(0,1fr)}.res{text-align:left}.rh .wrap{grid-template-columns:minmax(0,1fr)}.rh img{width:130px}.boardTop{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:auto minmax(0,1fr)}.steps label{grid-column:2}table{font-size:13.5px}th,td{padding:7px 8px}.ml{max-width:96px;font-size:12.5px}.ml.r{display:none}.ml.up.l{bottom:auto;top:106px}.ml b{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+ <div class="wrap">
+  <div class="top">
+   <div class="plate"><img src="img/norte.png" alt="Norte MG Distribuidora"></div>
+   <div class="plate gg"><img src="img/gg.png" alt="G&amp;G RH, Cervejaria Ambev equipe"></div>
+   <small>Revenda autorizada Ambev · Grupo Farid</small>
+  </div>
+  <div class="heroGrid">
+   <div>
+    <h1>Seus benefícios na <span>Norte MG</span></h1>
+    <p class="lead">São 10 benefícios para você e sua família. Aqui você encontra cada um explicado: o que é, quem pode usar, quanto custa e o passo a passo para começar a usar.</p>
+    <div class="board">
+     <div class="boardTop">
+      <div class="score">10</div>
+      <div><b>benefícios para você</b><p>8 valem desde o primeiro dia de trabalho. Dentista (Odontoprev) e plano de saúde (Aurora) valem a partir de 90 dias de empresa.</p></div>
+     </div>
+     <div class="track" aria-label="Linha do tempo dos benefícios">
+      <div class="line"></div><div class="fill" style="width:100%"></div>
+      <span class="ms on" style="left:0%"></span>
+      <span class="ml up l" style="left:0%"><b>Dia 1</b>8 benefícios já valem</span>
+      <span class="ms on" style="left:40%"></span>
+      <span class="ml up c" style="left:40%"><b>90 dias</b>Direito a dentista e plano de saúde</span>
+      <span class="ms on" style="left:62%"></span>
+      <span class="ml dn c" style="left:62%"><b>Até 120 dias</b>Adesão sem carência</span>
+      <span class="ml dn r" style="left:100%"><b>Depois de 120 dias</b>Adesão com carência</span>
+     </div>
+    </div>
+   </div>
+   <div class="lionBox">
+    <div class="bubble">Fala, time! Benefício bom é benefício usado. Bora conhecer cada um?</div>
+    <img src="img/lion.png" alt="Leão mascote da Norte MG com colete de segurança">
+   </div>
+  </div>
+ </div>
+</header>
+
+<div class="hud">
+ <div class="wrap">
+  <nav id="hudnav" aria-label="Ir para o benefício"></nav>
+ </div>
+</div>
+
+<section class="sec band" aria-labelledby="h-cards">
+ <div class="wrap">
+  <h2 id="h-cards">Todos os seus benefícios</h2>
+  <p class="sub">Toque em um benefício para ver a explicação completa: o que é, quem pode usar, quanto custa e o passo a passo.</p>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<section class="sec band" style="padding-top:0" aria-labelledby="h-rules">
+ <div class="wrap">
+  <h2 id="h-rules">As 3 regras que você precisa saber</h2>
+  <p class="sub">Se você ler só uma parte deste guia, leia esta.</p>
+  <div class="rules">
+   <div class="rule"><div class="n">Dia 1</div><h3>8 benefícios já são seus</h3><p>Desde o primeiro dia de trabalho você pode usar:</p><ul><li>TotalPass (academias)</li><li>Futebol da Norte</li><li>Psicóloga e nutricionista</li><li>Ginástica laboral (toda terça)</li><li>Universidade Farid</li><li>Day off no aniversário</li><li>Cartão alimentação Alelo</li></ul></div>
+   <div class="rule"><div class="n">90 dias</div><h3>Libera dentista e plano de saúde</h3><p>Ao completar 90 dias de empresa, você ganha direito ao plano odontológico Odontoprev e ao plano de saúde Aurora. Não é automático: a adesão é feita no RH.</p></div>
+   <div class="rule"><div class="n">120 dias</div><h3>Prazo para aderir sem carência</h3><p>Quem adere à Odontoprev ou à Aurora até completar 120 dias de empresa não cumpre carência e já pode usar tudo. Depois dos 120 dias ainda dá para aderir, mas aí valem os prazos de carência de cada plano.</p></div>
+  </div>
+ </div>
+</section>
+
+<main id="missoes"></main>
+
+<section class="rh band" id="contato">
+ <div class="wrap">
+  <img src="img/lion.png" alt="">
+  <div>
+   <h2>Ficou alguma dúvida? Chama o RH</h2>
+   <p>Qualquer pergunta sobre benefícios, adesão, dependentes, valores ou carência: o RH está à disposição para te ajudar.</p>
+   <a class="tel" href="tel:+5538999883640">(38) 99988-3640</a>
+   <div class="rhb">
+    <a href="https://wa.me/5538999883640">Chamar no WhatsApp</a>
+    <button id="copy" type="button">Copiar número</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Norte MG Distribuidora · Revenda autorizada Ambev · Grupo Farid. Valores e regras podem mudar: confirme sempre com o RH.</div></footer>
+
+<script>
+{
+const IC={
+ bola:'<svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#fff" stroke="#10183d" stroke-width="3"/><path d="M32 18l12 9-4.5 14h-15L20 27z" fill="#10183d"/><path d="M32 4v14M44 27l14-4M39.5 41l8 12M24.5 41l-8 12M20 27L6 23" stroke="#10183d" stroke-width="3"/></svg>',
+ psi:'<svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#7a5230"/><path d="M32 12v40M18 20c0 14 6 20 14 20s14-6 14-20M24 52h16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
+ nut:'<svg class="ico" viewBox="0 0 64 64"><path d="M32 18c-14-8-26 2-24 18 2 14 12 24 24 20 12 4 22-6 24-20 2-16-10-26-24-18z" fill="#d9503f"/><path d="M32 18c0-6 4-11 10-13" stroke="#3a7d2c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M34 14c6-6 14-6 18-2-6 5-12 5-18 2z" fill="#4caf50"/><path d="M18 30c0-5 3-8 7-9" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/></svg>',
+ gin:'<svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="10" r="7" fill="#1e56d9"/><path d="M6 18l20 6v14l-8 20M58 18l-20 6v14l8 20M26 24h12" stroke="#1e56d9" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ bolo:'<svg class="ico" viewBox="0 0 64 64"><rect x="8" y="34" width="48" height="24" rx="5" fill="#a51c48"/><rect x="14" y="22" width="36" height="14" rx="4" fill="#ffcc1f"/><path d="M8 44c6 4 10-4 16 0s10 4 16 0 10-4 16 0" stroke="#fff" stroke-width="3" fill="none"/><rect x="30" y="10" width="4" height="12" fill="#1e56d9"/><path d="M32 2c3 4 3 6 0 8-3-2-3-4 0-8z" fill="#ff8a00"/></svg>'
+};
+const LK='<svg width="14" height="14" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>';
+const CK='<svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const logo=b=>b.img?`<img src="img/${b.img}" alt="${b.alt}">`:IC[b.ico];
+const W='<svg viewBox="0 0 24 24"><path d="M12 2L1 21h22z" fill="#ffcc1f" stroke="#10183d" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9v5" stroke="#10183d" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.5" fill="#10183d"/></svg>';
+const warn=t=>`<div class="warn">${W}<p>${t}</p></div>`;
+const L=(h,t)=>`<li><a href="${h}">${t}</a></li>`;
+
+const B=[
+{id:'totalpass',n:'TotalPass',c:'#0f7a52',pl:'#0d1a22',img:'tp.png',alt:'TotalPass',tag:'Academia · desde o 1º dia',
+ card:'Milhares de academias e estúdios. Leve até 3 dependentes.',
+ intro:'<p>Com a parceria entre a Farid e a <b>TotalPass</b>, você treina em milhares de academias e estúdios espalhados pelo Brasil, usando um único aplicativo. Musculação, funcional, dança, lutas e mais, dependendo do plano e da academia.</p>',
+ facts:[['Quem pode','Todo colaborador, desde o primeiro dia'],['Dependentes','Até 3. Eles se cadastram pelo link e depois acessam o app'],['Planos e valores','Veja no link "Escolha seu plano" abaixo'],['Onde treinar','Veja o mapa de academias no link abaixo']],
+ extra:`<h3>Links da TotalPass</h3><ul class="links">${L('https://forms.gle/SYvfcVRaDrvFADDt5','1. Pré-cadastro (obrigatório)')}${L('https://totalpass.com/br/quem-somos/','Conheça a TotalPass')}${L('https://totalpass.com/br/mapa/','Mapa: onde treinar')}${L('https://totalpass.com/br/planos/','Escolha seu plano')}${L('https://play.google.com/store/apps/details?id=com.totalpassmobile','Baixar o app no Android')}${L('https://apps.apple.com/br/app/totalpass-fitness-e-bem-estar/id1506830649','Baixar o app no iPhone')}</ul>`,
+ steps:[['Conheça a TotalPass e veja onde treinar','Abra o mapa e confira as academias perto da sua casa ou do trabalho.'],['Escolha o seu plano','Cada plano dá acesso a um grupo de academias.'],['Faça o pré-cadastro (obrigatório)','Preencha o formulário. É ele que envia seus dados para a TotalPass.'],['Espere 48 horas','Não tente se cadastrar no app antes disso, porque seus dados ainda não chegaram lá.'],['Baixe o app oficial e faça seu cadastro','Pronto: é só escolher a academia e treinar. Para dependentes, eles fazem o mesmo caminho pelo link.']],
+ warn:'<b>Atenção:</b> sem o pré-cadastro, o app da TotalPass não reconhece você como colaborador. Faça o formulário primeiro e espere 48 horas.'},
+
+{id:'futebol',n:'Futebol da Norte',c:'#1e56d9',ico:'bola',tag:'Integração · desde o 1º dia',
+ card:'O jogo dos colaboradores, com campo pago pela empresa.',
+ intro:'<p>O <b>Futebol da Norte</b> é o jogo dos colaboradores: integração, diversão e parceria. A partida é organizada pela liderança e o <b>local é pago pela empresa</b>. É um incentivo ao bem-estar e uma forma de conhecer melhor o time fora do trabalho.</p>',
+ facts:[['Quem pode','Todo colaborador'],['Quanto custa','Nada: o campo é pago pela empresa'],['Quem organiza','A liderança'],['Dia e horário','Confira com sua liderança']],
+ steps:[['Fale com sua liderança','Pergunte o dia, o horário e o local do próximo jogo.'],['Separe sua chuteira','E chame os colegas do seu setor.'],['Chegue e jogue','Respeito e espírito de time em campo.']]},
+
+{id:'psicologa',n:'Psicóloga',c:'#7a5230',ico:'psi',tag:'Saúde mental · desde o 1º dia',
+ card:'Consultas online com psicólogas parceiras.',
+ intro:'<p>Cuidar da cabeça é tão importante quanto cuidar do corpo. Você pode fazer <b>consultas online</b> com as psicólogas parceiras <b>Aynara e Nara Rezende</b>, pelo celular ou computador.</p>',
+ facts:[['Quem pode','Todo colaborador'],['Como funciona','Consultas online, mediante disponibilidade de agenda'],['Como agendar','WhatsApp (31) 98427-4777'],['Psicólogas','Aynara (CRP 04/69743) e Nara Rezende (CRP-MG 48828)']],
+ extra:`<ul class="links">${L('https://wa.me/5531984274777','Agendar pelo WhatsApp')}</ul>`,
+ steps:[['Mande mensagem no WhatsApp','(31) 98427-4777. Diga que é colaborador da Norte MG.'],['Escolha um horário disponível','Os atendimentos são feitos conforme a agenda das psicólogas.'],['Faça a consulta online','Procure um lugar tranquilo e com boa internet.']]},
+
+{id:'nutricionista',n:'Nutricionista',c:'#c2502f',ico:'nut',tag:'Saúde · desde o 1º dia',
+ card:'Consultas nutricionais gratuitas.',
+ intro:'<p>Quer comer melhor, emagrecer, ganhar massa ou cuidar da saúde? Você tem <b>consultas nutricionais gratuitas</b> com a nutricionista parceira <b>Emília Lemos</b>, em todas as unidades.</p>',
+ facts:[['Quem pode','Todo colaborador'],['Quanto custa','Nada: é gratuito'],['Como agendar','Área de Saúde e Segurança ou (31) 99621-3534'],['Identificação','Use o número do seu ponto']],
+ steps:[['Peça o agendamento','Fale com a área de Saúde e Segurança ou ligue (31) 99621-3534.'],['Informe o número do seu ponto','É assim que você se identifica como colaborador.'],['Vá à consulta','Leve suas dúvidas sobre alimentação.']]},
+
+{id:'ginastica',n:'Ginástica laboral',c:'#2a8fd6',ico:'gin',tag:'Bem-estar · toda terça-feira',
+ card:'Toda terça-feira: pare, alongue e cuide do seu corpo.',
+ intro:'<p>São alguns minutos de <b>alongamento e exercícios leves</b> no trabalho, em grupo, organizados pela área de <b>Saúde e Segurança</b>. Ajuda a prevenir dores e lesões, melhora a disposição e prepara o corpo para o dia, principalmente para quem faz esforço físico. Sua saúde em primeiro lugar!</p>',
+ facts:[['Quem pode','Todo colaborador'],['Quando','Toda terça-feira'],['Quanto custa','Nada'],['Quem organiza','Saúde e Segurança']],
+ extra:`<h3>Horário de cada time, toda terça</h3><div class="tw"><table><thead><tr><th>Time</th><th class="num">Horário</th></tr></thead><tbody><tr><td>Distribuição e armazém</td><td class="num">07:15</td></tr><tr><td>Administrativo</td><td class="num">09:00</td></tr><tr><td>Armazém noturno</td><td class="num">18:00</td></tr></tbody></table></div>`,
+ steps:[['Veja o horário do seu time','Distribuição e armazém às 07:15, administrativo às 09:00, armazém noturno às 18:00.'],['Chegue no horário na terça-feira','A ginástica é rápida e acontece no próprio local de trabalho.'],['Participe','Siga o instrutor e respeite os seus limites.']]},
+
+{id:'universidade',n:'Universidade Farid',c:'#05468a',img:'uf.png',alt:'Universidade Farid',tag:'Carreira · desde o 1º dia',
+ card:'Mais de 200 cursos rápidos, todos com certificado.',
+ intro:'<p>É a <b>plataforma de educação corporativa</b> exclusiva para os colaboradores do grupo Farid. São <b>mais de 200 cursos rápidos e práticos</b>, livros e orientações, <b>todos com certificado</b>. Você tem uma <b>trilha de aprendizagem</b> com treinamentos indicados para a sua função, que ajudam na sua rotina e no seu crescimento profissional.</p>',
+ facts:[['Quem pode','Todo colaborador, em toda função'],['Quanto custa','Nada'],['Onde acessar','Pelo site ou pelo aplicativo'],['Primeiro acesso','Use seu CPF no campo de login']],
+ steps:[['Peça ao RH o link do site ou do app','O RH te passa o endereço certo.'],['Faça o primeiro acesso com seu CPF','Digite seu CPF no campo de login.'],['Abra sua trilha de aprendizagem','Lá estão os cursos indicados para a sua função.'],['Faça os cursos e baixe seus certificados','Acesse, aprenda e evolua!']]},
+
+{id:'dayoff',n:'Day off',c:'#a51c48',ico:'bolo',tag:'Folga · desde o 1º dia',
+ card:'Folga no dia do seu aniversário.',
+ intro:'<p>No seu aniversário, <b>você não trabalha</b>. É um dia de folga de presente da empresa para você comemorar com quem você ama.</p>',
+ facts:[['Quem pode','Todo colaborador'],['Quando','No dia do seu aniversário'],['Quanto custa','Nada: é presente da empresa'],['Como usar','Combine com sua liderança e o RH']],
+ steps:[['Avise sua liderança com antecedência','Assim a equipe se organiza para o dia.'],['Confirme com o RH','Para registrar a sua folga.'],['Aproveite o seu dia','Feliz aniversário!']]},
+
+{id:'alelo',n:'Cartão Alelo',c:'#1f7a4a',img:'alelo.png',alt:'Alelo',tag:'Alimentação · desde o 1º dia',
+ card:'Ticket alimentação para todo colaborador.',
+ intro:'<p>Todo colaborador recebe o <b>cartão alimentação Alelo</b>, entregue pela empresa, para usar nas compras de alimentos. No <b>app Alelo</b> você acompanha o saldo e encontra <b>descontos exclusivos</b> em parceiros.</p>',
+ facts:[['Quem pode','Todo colaborador'],['Quanto custa','Nada: é benefício da empresa'],['Como recebe','O cartão é entregue pela empresa'],['Dica','Baixe o app Alelo e veja os descontos']],
+ steps:[['Receba seu cartão com o RH','O cartão é entregue pela empresa.'],['Baixe o app Alelo','Cadastre seu cartão para ver saldo e extrato.'],['Confira os descontos exclusivos','Na área de ofertas do app.']]},
+
+{id:'odontoprev',n:'Odontoprev',c:'#1d4fc4',img:'odonto.png',alt:'Odontoprev',d90:1,tag:'Saúde bucal · libera aos 90 dias',
+ card:'Plano odontológico para você e sua família.',
+ intro:'<p>É um <b>plano de dentista</b>. Com ele você faz consultas, limpeza, tratamento de cárie, canal, extração e muito mais em dentistas credenciados da Odontoprev. São mais de 25 mil profissionais em cerca de 2,5 mil cidades do Brasil.</p>',
+ facts:[['Quem pode','Colaborador com 90 dias ou mais de empresa'],['Quanto custa','Integral: R$ 26,93 por pessoa/mês. Master: R$ 146,02 por pessoa/mês'],['Como paga','Desconto mensal direto na folha de pagamento'],['Dependentes','Cônjuge e filhos até 21 anos, ou até 24 se universitários sem renda']],
+ extra:`<h3>Integral ou Master: o que cada um cobre</h3><div class="tw"><table><thead><tr><th>Tratamento</th><th class="num">Integral</th><th class="num">Master</th></tr></thead><tbody>
+${[['Consulta, diagnóstico e raio X',1],['Emergência',1],['Limpeza e prevenção',1],['Restauração (obturação)',1],['Dentista para crianças',1],['Cirurgias e extração do siso',1],['Canal (endodontia)',1],['Tratamento de gengiva',1],['Próteses simples (rol ANS)',1],['Prótese completa de cerâmica e porcelana',0],['Documentação para aparelho',0],['Aparelho ortodôntico e manutenções',0]].map(r=>`<tr><td>${r[0]}</td><td class="num ${r[1]?'y':'x'}">${r[1]?'Sim':'Não'}</td><td class="num y">Sim</td></tr>`).join('')}</tbody></table></div>`,
+ calc:{k:'odonto',label:'Plano',opts:[['Integral',26.93],['Master',146.02]]},
+ steps:[['Complete 90 dias de empresa','A partir daí o benefício fica liberado para você.'],['Vá até o RH e peça a adesão','Escolha o plano: Integral (mais barato, cobre o dia a dia) ou Master (inclui aparelho e prótese de porcelana).'],['Inclua seus dependentes, se quiser','Cônjuge e filhos. Cada pessoa paga o valor do plano por mês, descontado na folha.'],['Baixe o app Odontoprev','Pelo app, chat ou portal odontoprev.com.br você acha dentistas perto de você e vê sua carteirinha.']],
+ warn:'<b>Carência:</b> aderindo até completar 120 dias de empresa, você <b>não tem carência</b> em nenhum dos planos. Depois dos 120 dias: o Integral continua sem carência, e o Master tem 90 dias de carência para prótese e aparelho ortodôntico.'},
+
+{id:'aurora',n:'Aurora Saúde',c:'#e8590c',img:'aurora.png',alt:'Aurora Saúde',d90:1,tag:'Plano de saúde · libera aos 90 dias',
+ card:'Plano de saúde com parte da mensalidade paga pela empresa.',
+ intro:'<p>É um <b>plano de saúde</b> (médicos, exames, internação) da Aurora Saúde, operadora do Norte de Minas com mais de 18 anos de experiência e vários prestadores na nossa região. O plano é de <b>enfermaria</b>. A Norte MG <b>paga uma parte da mensalidade</b> para você e para seus dependentes. Quanto menor o salário, maior a parte que a empresa paga.</p>',
+ facts:[['Quem pode','Colaborador com 90 dias ou mais de empresa'],['Quanto custa','De R$ 56,62 a R$ 95,56 por pessoa/mês, conforme seu salário'],['Como paga','Desconto mensal direto na folha de pagamento'],['Dependentes','Podem entrar no plano, também com ajuda da empresa']],
+ extra:`<h3>Quanto você paga por mês, por pessoa no plano</h3><div class="tw"><table><thead><tr><th>Seu salário</th><th class="num">Empresa paga</th><th class="num">Você paga</th></tr></thead><tbody>
+<tr><td>R$ 1.001 a R$ 1.500</td><td class="num">64,27%</td><td class="num">R$ 56,62</td></tr><tr><td>R$ 1.501 a R$ 2.500</td><td class="num">51,74%</td><td class="num">R$ 76,48</td></tr><tr><td>R$ 2.501 a R$ 3.999,99</td><td class="num">46,05%</td><td class="num">R$ 85,49</td></tr><tr><td>Acima de R$ 4.000</td><td class="num">39,70%</td><td class="num">R$ 95,56</td></tr></tbody></table></div>
+<h3>Carência para quem adere depois dos 120 dias</h3><div class="tw"><table><thead><tr><th>Para usar</th><th class="num">Espera</th></tr></thead><tbody>
+<tr><td>Urgência e emergência</td><td class="num">24 horas</td></tr><tr><td>Consulta médica</td><td class="num">30 dias</td></tr><tr><td>Exame simples</td><td class="num">30 dias</td></tr><tr><td>Exame especial</td><td class="num">180 dias</td></tr><tr><td>Terapia simples e especial</td><td class="num">180 dias</td></tr><tr><td>Atendimento ambulatorial</td><td class="num">180 dias</td></tr><tr><td>Internações</td><td class="num">180 dias</td></tr><tr><td>Parto</td><td class="num">300 dias</td></tr><tr><td>Cobertura parcial temporária</td><td class="num">720 dias</td></tr></tbody></table></div>`,
+ calc:{k:'aurora',label:'Sua faixa de salário',opts:[['R$ 1.001 a R$ 1.500',56.62],['R$ 1.501 a R$ 2.500',76.48],['R$ 2.501 a R$ 3.999,99',85.49],['Acima de R$ 4.000',95.56]]},
+ steps:[['Complete 90 dias de empresa','A partir daí o plano fica liberado para você.'],['Vá até o RH e peça a adesão','O RH confirma sua faixa de salário e o valor que você vai pagar.'],['Inclua seus dependentes, se quiser','Cada pessoa no plano conta como uma "vida" e tem o mesmo valor da sua faixa. Use a calculadora para ver o total.'],['Use a rede Aurora','Procure os médicos, clínicas e hospitais credenciados da Aurora na nossa região.']],
+ warn:'<b>Não perca o prazo:</b> quem adere até completar 120 dias de empresa <b>não tem carência</b>. Depois disso, valem os prazos da tabela de carência (por exemplo, 180 dias para internação).'}
+];
+
+const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+
+document.getElementById('cards').innerHTML=B.map(b=>`<a class="cc" id="cc-${b.id}" href="#${b.id}" style="--c:${b.c};${b.pl?'--pl:'+b.pl:''}" data-d90="${b.d90?1:0}"><div class="lp">${logo(b)}</div><h3>${b.n}</h3><p>${b.card}</p><div class="st"><i>${CK}</i><span>${b.d90?'A partir de 90 dias':'Desde o 1º dia'}</span></div></a>`).join('');
+document.getElementById('hudnav').innerHTML=B.map(b=>`<a href="#${b.id}" id="hn-${b.id}">${b.n}</a>`).join('');
+
+document.getElementById('missoes').innerHTML=B.map(b=>`<section class="ms-sec band" id="${b.id}" style="--c:${b.c};${b.pl?'--pl:'+b.pl:''}"><div class="wrap">
+<div class="mh"><div class="lp">${logo(b)}</div><div><h2 class="disp" style="font-size:clamp(32px,4vw,46px);font-weight:900;font-style:italic">${b.n}</h2><span class="tag">${b.tag}</span></div></div>
+<div class="mg"><div><h3>O que é</h3>${b.intro}<div class="facts">${b.facts.map(f=>`<div class="fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>${b.calc?`<div class="calc" data-k="${b.calc.k}"><div class="row"><div><label for="cs-${b.id}">${b.calc.label}</label><select id="cs-${b.id}">${b.calc.opts.map((o,i)=>`<option value="${i}">${o[0]}</option>`).join('')}</select></div><div><label>Pessoas</label><div class="stp"><button type="button" data-a="-1" aria-label="Menos uma pessoa">−</button><output id="cp-${b.id}">1</output><button type="button" data-a="1" aria-label="Mais uma pessoa">+</button></div></div></div><div class="res"><b id="cr-${b.id}"></b><small id="cx-${b.id}"></small></div></div>`:''}${b.extra||''}</div>
+<div><h3>Como usar, passo a passo</h3><ol class="steps">${b.steps.map((s,i)=>`<li id="s-${b.id}-${i}"><div><b>${s[0]}</b><small>${s[1]}</small></div></li>`).join('')}</ol>${b.warn?warn(b.warn):''}</div></div>
+</div></section>`).join('');
+
+function calcs(){for(const b of B){if(!b.calc)continue;const s=document.getElementById('cs-'+b.id),p=+document.getElementById('cp-'+b.id).textContent,v=b.calc.opts[+s.value][1];document.getElementById('cr-'+b.id).textContent=brl(v*p);document.getElementById('cx-'+b.id).textContent=`por mês: ${p} ${p>1?'pessoas':'pessoa'} × ${brl(v)}`}}
+for(const c of document.querySelectorAll('.calc')){c.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const o=c.querySelector('output');o.textContent=Math.min(8,Math.max(1,+o.textContent+ +t.dataset.a));calcs()});c.querySelector('select').addEventListener('change',calcs)}
+calcs();
+
+document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('(38) 99988-3640');e.target.textContent='Número copiado!'}catch(x){e.target.textContent='(38) 99988-3640'}});
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

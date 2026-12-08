@@ -1,0 +1,37 @@
+name: Gerar APK
+
+# Roda sozinho a cada alteração enviada para o GitHub, ou manualmente na aba "Actions".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copiar o site para dentro do app
+        run: |
+          mkdir -p android/app/src/main/assets/site
+          cp index.html android/app/src/main/assets/site/
+          cp -r img icons android/app/src/main/assets/site/
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Montar o APK
+        run: gradle -p android assembleDebug --no-daemon
+
+      - name: Disponibilizar o APK para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: Beneficios-Norte-MG-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
